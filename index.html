@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Okayama Tourist Reservation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- COVER BANNER ABOVE MENU -->
+  <div class="cover-banner">
+    <h1>Welcome to Okayama</h1>
+    <p>Your gateway to sunshine, history, and the Seto Inland Sea</p>
+  </div>
+
+  <!-- MENU -->
+  <nav>
+    <ul>
+      <li><a href="#about">About Okayama</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#culture">Cultural Experiences</a></li>
+      <li><a href="#reservation">Reservation</a></li>
+    </ul>
+  </nav>
+
+  <!-- HEADER SECTION -->
+  <header>
+    <div class="header-content">
+      <h1>Okayama Tourist Reservation</h1>
+      <p>Discover Okayama Castle, Kōrakuen Garden, and the Seto Inland Sea. Plan and reserve your trip easily online.</p>
+      <button class="btn-primary" onclick="scrollToReservation()">Book Your Trip</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About Okayama</h2>
+      <p>
+        Okayama is known as the “Land of Sunshine,” famous for its beautiful gardens,
+        historical castle, and easy access to the Seto Inland Sea islands.
+      </p>
+    </section>
+
+    <section id="destinations">
+      <h2>Popular Destinations</h2>
+      <div class="destinations">
+
+        <div class="card">
+          <img src="images/castle.jpg" alt="Okayama Castle">
+          <div class="card-body">
+            <h3>Okayama Castle</h3>
+            <p>The iconic “Crow Castle” overlooking the Asahi River.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="images/garden.jpg" alt="Korakuen Garden">
+          <div class="card-body">
+            <h3>Kōrakuen Garden</h3>
+            <p>One of Japan’s three great gardens, perfect for strolling.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="images/sea.jpg" alt="Seto Inland Sea">
+          <div class="card-body">
+            <h3>Seto Inland Sea</h3>
+            <p>Island-hopping, cycling routes, and calm sea views.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NEW CULTURAL EXPERIENCE SECTION -->
+    <section id="culture">
+      <h2>Cultural Experiences</h2>
+      <div class="destinations">
+        <div class="card">
+          <img src="images/sword.jpg" alt="Japanese Sword Workshop">
+          <div class="card-body">
+            <h3>Traditional Sword Crafting</h3>
+            <p>Experience the craftsmanship behind Japanese blades in a real workshop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservation">
+      <h2>Reservation Form</h2>
+      <form class="reservation-form" id="reservationForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="+81-90-1234-5678">
+
+        <label for="destination">Preferred Destination</label>
+        <select id="destination" required>
+          <option value="">-- Select --</option>
+          <option>Okayama Castle</option>
+          <option>Kōrakuen Garden</option>
+          <option>Seto Inland Sea</option>
+          <option>Traditional Sword Workshop</option>
+          <option>Okayama City Tour</option>
+        </select>
+
+        <label for="date">Travel Date</label>
+        <input type="date" id="date" required>
+
+        <label for="people">Number of People</label>
+        <input type="number" id="people" min="1" value="1" required>
+
+        <label for="notes">Special Requests</label>
+        <textarea id="notes" placeholder="Allergies, language support, etc."></textarea>
+
+        <button type="submit" class="btn-primary">Submit Reservation</button>
+
+        <div class="success-message" id="successMessage">
+          Thank you! Your reservation request has been sent.
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Okayama Tourist Reservation
+  </footer>
+
+  <script>
+    function scrollToReservation() {
+      document.getElementById("reservation").scrollIntoView({ behavior: "smooth" });
+    }
+
+    const form = document.getElementById("reservationForm");
+    const successMessage = document.getElementById("successMessage");
+    const yearSpan = document.getElementById("year");
+    yearSpan.textContent = new Date().getFullYear();
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      successMessage.style.display = "block";
+      form.reset();
+      setTimeout(() => successMessage.style.display = "none", 4000);
+    });
+  </script>
+
+</body>
+</html>
